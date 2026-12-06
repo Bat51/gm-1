@@ -26,6 +26,9 @@ companion = false
 backup = true                  # (exige par la region de ressources : son transfert est celui de la restauration)
 resources = "res/bankmix.bin"  # la banque d'appoint (dsp/bankmix.h, tools/bankmix/make_region.sh), APP_RES_BASE d'app.h
 resources_what = "the 23 replacement GM instruments"
+# l'emulateur du navigateur (tools/build.py --web, page du site) : l'entree Web MIDI ("MIDI ports"), sans quoi
+# un module GM ne joue que depuis son clavier
+emu = ["midi"]
 usb_audio_in = false          # pas d'interface audio USB : Android la prenait pour un casque et y envoyait
 usb_audio_out = false         # ses sons systeme, ce qui faisait decrocher le GM-1 de l'USB (backlog 24/11)
 # le site (tools/make_site.py)

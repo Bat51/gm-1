@@ -12,6 +12,12 @@ Hybrid bank: 23 of Sonivox's 128 instruments, which crackled or were missing, ar
 GS and FluidR3_GM; the others and the drum kit are Sonivox's (details in `THIRD-PARTY-NOTICES.md`). The Settings
 page shows `BANK +23`; without the resource region (or with another build's), `BANK SONIVOX` and the original sounds.
 
+## Try it in the browser
+
+[GM-1 in the browser](https://bat51.github.io/gm-1/emu/) runs the same code as the FM-1, with sound: click
+"MIDI ports" to play it from a MIDI keyboard or a sequencer (Chrome or Edge, Web MIDI). The site
+(<https://bat51.github.io/gm-1/>) also has a web installer and the downloads.
+
 ## Download and install
 
 Get `gm1-X.Y.fwsc` and `gm1-X.Y-res.bin` from the [latest release](https://github.com/Bat51/gm-1/releases/latest).
@@ -52,7 +58,8 @@ it). The keyboard's keys light up for the selected channel's notes. A small batt
 `./build.sh` (package `app/build/gm1.fwsc`), `./build.sh --release X.Y` (`gm1-X.Y.fwsc` and the resource region
 `gm1-X.Y-res.bin`), `./build.sh --host` (simulator), `tests/run_tests.sh`. It needs JieLi's toolchain
 (`base/tools/get_toolchain.sh`) and the AC79 SDK (see `build.sh`). `tools/release_bundle.sh X.Y` builds a release and
-gathers the files to publish with their licences.
+gathers the files to publish with their licences; `tools/site_build.sh X.Y` builds the site and the browser emulator
+(Emscripten).
 
 ## Licences
 

@@ -1,0 +1,11 @@
+{
+  "what": "Turns the FM-1 into a General MIDI sound module: MIDI over USB, Bluetooth LE or TRS plays the 128 GM instruments and the drum kit on 16 channels, with 24 voices and a dot-matrix LCD showing every track.",
+  "author": "Laurent Massy",
+  "displayname": "GM-1",
+  "kinds": ["synth"],
+  "devices": ["m-vave-fm-1"],
+  "play": "https://bat51.github.io/gm-1/emu/",
+  "image": "docs/img/ecran.png",
+  "color": "#9bbc0f",
+  "sounds": "licensed: Sonivox EAS (Apache-2.0); GeneralUser GS v2.0.3 by S. Christian Collins (GeneralUser GS License v2.0); FluidR3_GM by Frank Wen (MIT)"
+}
