@@ -1,0 +1,79 @@
+# Ecran et commandes : canal du clavier, note du clavier, panique, GM reset, reglages conserves, deux pages
+wait 1500
+expect kbd_ch 1
+turn ALGO 2
+wait 50
+expect kbd_ch 3
+key 7 down
+wait 100
+expect voices >0
+midi 91 3C 64
+midi 90 24 7F
+wait 80
+shot main.png
+key 7 up
+wait 50
+tap OCT+
+wait 50
+expect octave 1
+tap REC
+wait 50
+expect panics 1
+expect voices 0
+press EDIT
+wait 1100
+release EDIT
+wait 50
+expect resets 1
+wait 2500
+expect dirty 0
+reboot
+wait 1500
+expect kbd_ch 3
+tap GLO
+wait 300
+shot setup.png
+expect dropped 0
+turn PRESET 1
+wait 50
+expect ble_off 1
+tap GLO
+wait 100
+wait 3000
+expect dirty 0
+expect store_writes 2
+# L'enregistrement automatique attend le silence : une note tient, le canal change, rien n'est ecrit
+midi 90 3C 64
+turn ALGO 1
+wait 3000
+expect kbd_ch 4
+expect dirty 1
+expect store_writes 2
+# la note finie et 2 s passees : un enregistrement ; une touche tenue pendant le changement de canal ne rejoue pas
+key 9 down
+wait 50
+turn ALGO 1
+wait 50
+expect kbd_ch 5
+midi 80 3C 00
+wait 4000
+expect voices 0
+expect dirty 0
+expect store_writes 3
+key 9 up
+wait 100
+# Une touche relachee : la reverb sonne encore sans voix, l'enregistrement attend 2 s apres le relachement
+tap GLO
+wait 100
+key 3 down
+wait 2500
+turn PRESET 1
+key 3 up
+wait 600
+expect voices 0
+wait 1000
+expect dirty 1
+expect store_writes 3
+wait 600
+expect dirty 0
+expect store_writes 4

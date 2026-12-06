@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "gm1",
+  "name": "GM-1",
+  "author": "Laurent Massy",
+  "license": "GPL-3.0-only",
+  "tagline": "A General MIDI module for the FM-1",
+  "description": "GM-1 turns the FM-1 into a General MIDI sound module: MIDI in over USB, Bluetooth and TRS plays the 128 GM sounds and the drum kit.",
+  "tags": ["synth", "midi"],
+  "install": "https://github.com/Bat51/gm-1/releases/latest",
+  "source": "https://github.com/Bat51/gm-1",
+  "screenshot": "docs/img/ecran.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["bluetooth-midi", "screen-reader", "backup", "resources"]
+  },
+  "credits": "Built on fm1-base. GM sounds: Sonivox EAS (Apache-2.0), as in fm1-polly and fm1-ctl; replacement instruments from GeneralUser GS by S. Christian Collins and FluidR3_GM by Frank Wen (their own licences: THIRD-PARTY-NOTICES.md and LICENSES/)."
+}

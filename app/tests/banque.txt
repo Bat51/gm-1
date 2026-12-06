@@ -1,0 +1,11 @@
+# La banque d'appoint (phase 4) : la region de ressources du paquet (app/res/bankmix.bin, compilee dans le simulateur)
+# et sa section de la zone application (app/res/bankmix-app.bin) sont validees au demarrage, les programmes rediriges
+# (expect bank : leur nombre, celui de tools/choix-instruments.json moins les SONIVOX) ; la page Reglages le montre
+# sur la ligne VERSION (BANK +23). app/build/host/gm1_host app/tests/banque.txt app/build/scenarios/banque
+wait 600
+expect synth_ok 1
+expect bank 23
+tap GLO
+wait 100
+shot reglages.png
+tap GLO

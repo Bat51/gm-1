@@ -1,0 +1,41 @@
+# Parametres de construction de GM-1 (tools/build.py de fm1-base : ./build.sh)
+name = "GM1"                   # nom des fichiers de la construction : gm1.fwsc ; APP_NAME est dans app.h
+id_prefix = "FM-1_79"          # identite du paquet : dev FM-1_7900, versions FM-1_79XXYYZZ
+usb_manufacturer = "GM-1"
+usb_product = "GM-1 FM1"   # M-Flasher ne trouve pas "GM-1" : nom de repli
+# le moteur GM : Sonivox EAS (Apache-2.0) et son enveloppe gm.c, en -O2 comme Polly (sans l'arrangeur). Le pool de
+# Sonivox : 32 Ko (EAS en prend ~22 au demarrage, puis plus rien), le reste du pool de fm1-base pour le Bluetooth
+include = ["dsp", "dsp/eas"]
+device_include = ["dsp/eas/fm1inc"]   # <string.h> pour Sonivox : la toolchain n'a pas les en-tetes de la libc
+mmio_skip = ["dsp/eas/"]       # Sonivox : constantes de notes, d'echantillons et de tables, pas des adresses
+o2_cflags = ["-DEAS_POOL_BYTES=32768"]
+o2 = ["dsp/gm.c", "dsp/bankmix.c", "dsp/bankmix_app.c", "gmctl.c", "gmlink.c", "scope.c", "lcdv.c", "anim.c", "keyled.c",
+      "dsp/eas/eas_chorus.c", "dsp/eas/eas_chorusdata.c", "dsp/eas/eas_config.c", "dsp/eas/eas_data.c",
+      "dsp/eas/eas_filter.c", "dsp/eas/eas_host_fm1.c", "dsp/eas/eas_math.c", "dsp/eas/eas_midi.c",
+      "dsp/eas/eas_mididata.c", "dsp/eas/eas_mixbuf.c", "dsp/eas/eas_mixer.c", "dsp/eas/eas_pan.c", "dsp/eas/eas_pcm.c",
+      "dsp/eas/eas_pcmdata.c", "dsp/eas/eas_public.c", "dsp/eas/eas_reverb.c", "dsp/eas/eas_reverbdata.c",
+      "dsp/eas/eas_smf.c", "dsp/eas/eas_smfdata.c", "dsp/eas/eas_sndlibmgt.c", "dsp/eas/eas_voicemgt.c",
+      "dsp/eas/eas_wtengine.c", "dsp/eas/eas_wtsynth.c", "dsp/eas/wt_200k_G.c"]
+words = "words.tsv"
+# la section application de la banque d'appoint (dsp/bankmix_app.c) : res/bankmix-app.bin en C, dans le dossier genere
+gen = ["../tools/bankmix/gen_app.py res/bankmix-app.bin {gen}/bankmix_app_data.h"]
+ble = true                     # Bluetooth MIDI sur la pile propre de fm1-base (nom : app.h BLE_DEVICE_NAME)
+ble_stack = "own"
+ble_central = false
+companion = false
+backup = true                  # (exige par la region de ressources : son transfert est celui de la restauration)
+resources = "res/bankmix.bin"  # la banque d'appoint (dsp/bankmix.h, tools/bankmix/make_region.sh), APP_RES_BASE d'app.h
+resources_what = "the 23 replacement GM instruments"
+usb_audio_in = false          # pas d'interface audio USB : Android la prenait pour un casque et y envoyait
+usb_audio_out = false         # ses sons systeme, ce qui faisait decrocher le GM-1 de l'USB (backlog 24/11)
+# le site (tools/make_site.py)
+tagline = "A General MIDI module for the FM-1"
+licence = "GPL-3.0-only"
+credits = "Built on fm1-base. GM sounds: Sonivox EAS (Apache-2.0), as in fm1-polly and fm1-ctl; replacement instruments from GeneralUser GS by S. Christian Collins and FluidR3_GM by Frank Wen (their own licences: THIRD-PARTY-NOTICES.md and LICENSES/)."
+# firmware.json, pour les hubs de firmwares (base/docs/FIRMWARE-JSON.md)
+author = "Laurent Massy"
+description = "GM-1 turns the FM-1 into a General MIDI sound module: MIDI in over USB, Bluetooth and TRS plays the 128 GM sounds and the drum kit."
+tags = ["synth", "midi"]
+repo = "https://github.com/Bat51/gm-1"
+install = "https://github.com/Bat51/gm-1/releases/latest"
+screenshot = "docs/img/ecran.png"

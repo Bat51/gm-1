@@ -1,0 +1,3 @@
+# Demarrage dans le simulateur hote : app/build/host/gm1_host app/tests/boot.txt app/build/scenarios/boot
+wait 600
+shot boot.png

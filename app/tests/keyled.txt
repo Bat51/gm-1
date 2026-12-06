@@ -1,0 +1,92 @@
+# Touches lumineuses : le canal du clavier seul, repli par octaves, extinction (canal, panique, GM reset, perte de port)
+wait 1500
+expect keyled 0
+midi 90 3C 64
+wait 50
+expect keyled 128
+leds
+midi 91 40 64
+wait 50
+expect keyled 128
+midi 90 48 64
+midi 90 24 64
+wait 50
+expect keyled 524416
+midi 90 3C 00
+midi 80 48 00
+midi 80 24 00
+wait 50
+expect keyled 0
+# la pedale ne compte pas : la touche suit le Note Off
+midi B0 40 7F
+midi 90 3C 64
+midi 80 3C 00
+wait 50
+expect keyled 0
+midi B0 40 00
+# changement de canal : tout s'eteint, le Note Off de l'ancien canal ne rallume ni n'eteint rien
+midi 90 3C 64
+wait 50
+expect keyled 128
+turn ALGO 1
+wait 50
+expect kbd_ch 2
+expect keyled 0
+midi 80 3C 00
+midi 91 3E 64
+wait 50
+expect keyled 512
+# panique (REC)
+press REC
+wait 50
+release REC
+expect keyled 0
+# GM reset (SysEx)
+midi 91 3E 64
+wait 50
+expect keyled 512
+sysex F0 7E 7F 09 01 F7
+wait 50
+expect keyled 0
+# All Notes Off (CC123) et All Sound Off (CC120) du canal du clavier eteignent ; un autre canal : rien
+midi 91 3E 64
+wait 50
+expect keyled 512
+midi B1 7B 00
+wait 50
+expect keyled 0
+midi 91 3E 64
+wait 50
+expect keyled 512
+midi B1 78 00
+wait 50
+expect keyled 0
+midi 91 3E 64
+wait 50
+midi B0 7B 00
+midi B0 78 00
+wait 50
+expect keyled 512
+midi B1 79 00
+wait 50
+expect keyled 512
+midi B1 7B 00
+wait 50
+expect keyled 0
+# perte de port
+midi 91 3E 64
+wait 50
+expect keyled 512
+usb unplug
+wait 100
+expect keyled 0
+usb plug
+# les touches du FM-1 sur le canal du clavier
+wait 100
+key 7 down
+wait 100
+expect keyled 128
+leds
+key 7 up
+wait 100
+expect keyled 0

@@ -1,0 +1,43 @@
+{
+ "_lisezmoi": [
+  "Choix des 26 remplacants de la banque d'appoint (phase 4) et reglages de conversion, lus par tools/banque_appoint.sh.",
+  "choix : numero GM -> auto (la candidate qui passe les controles automatiques, GeneralUser si les deux passent, GeneralUser signalee si aucune), GU (GeneralUser GS), FL (FluidR3), SONIVOX (garder l'instrument actuel).",
+  "generaluser / fluidr3 : numero GM -> reglages de tools/sf2_to_eas.py --choix pour cette source (zones, budget, boucle_s, attaque_s, frequence, quantif, gain_db, bruit, accord).",
+  "Choix definitifs de l'auteur (ecoute du 25/11/2026) : 15 GU, 8 FL, 3 SONIVOX (15, 59, 65 : l'actuel est garde)."
+ ],
+ "choix": {
+  "3": "GU",
+  "7": "GU",
+  "14": "GU",
+  "15": "SONIVOX",
+  "17": "FL",
+  "20": "FL",
+  "42": "GU",
+  "43": "GU",
+  "44": "GU",
+  "47": "GU",
+  "55": "GU",
+  "59": "SONIVOX",
+  "61": "GU",
+  "64": "FL",
+  "65": "SONIVOX",
+  "69": "GU",
+  "71": "GU",
+  "75": "GU",
+  "78": "GU",
+  "81": "GU",
+  "94": "FL",
+  "97": "GU",
+  "100": "FL",
+  "119": "FL",
+  "122": "FL",
+  "124": "FL"
+ },
+ "generaluser": {},
+ "fluidr3": {
+  "78": {
+   "filtre": false,
+   "_pourquoi": "gain au maximum, niveau -3,3 dB avec le filtre SF2 (sa marge baisse l'echantillon) ; sans filtre : -0,3 dB"
+  }
+ }
+}

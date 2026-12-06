@@ -1,0 +1,5 @@
+.remember/
+build/
+.toolchain/
+.venv/
+*.fwsc

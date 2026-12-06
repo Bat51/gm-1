@@ -1,0 +1,115 @@
+{
+ "region": "app/res/bankmix.bin",
+ "octets_region": 281772,
+ "octets_echantillons_region": 256100,
+ "section_app": "app/res/bankmix-app.bin",
+ "octets_app": 179284,
+ "octets_echantillons": 435384,
+ "par_instrument": 18930,
+ "choix": {
+  "3": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "7": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "14": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "15": {
+   "source": "SONIVOX",
+   "pourquoi": "choix de l'auteur"
+  },
+  "17": {
+   "source": "FL",
+   "pourquoi": "choix de l'auteur"
+  },
+  "20": {
+   "source": "FL",
+   "pourquoi": "choix de l'auteur"
+  },
+  "42": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "43": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "44": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "47": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "55": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "59": {
+   "source": "SONIVOX",
+   "pourquoi": "choix de l'auteur"
+  },
+  "61": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "64": {
+   "source": "FL",
+   "pourquoi": "choix de l'auteur"
+  },
+  "65": {
+   "source": "SONIVOX",
+   "pourquoi": "choix de l'auteur"
+  },
+  "69": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "71": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "75": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "78": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "81": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "94": {
+   "source": "FL",
+   "pourquoi": "choix de l'auteur"
+  },
+  "97": {
+   "source": "GU",
+   "pourquoi": "choix de l'auteur"
+  },
+  "100": {
+   "source": "FL",
+   "pourquoi": "choix de l'auteur"
+  },
+  "119": {
+   "source": "FL",
+   "pourquoi": "choix de l'auteur"
+  },
+  "122": {
+   "source": "FL",
+   "pourquoi": "choix de l'auteur"
+  },
+  "124": {
+   "source": "FL",
+   "pourquoi": "choix de l'auteur"
+  }
+ }
+}

@@ -1,0 +1,67 @@
+# Demarrage pixel-art et veille : le logo "GM-1" se dessine point par point (1 500 ms) ; apres 60 s sans activite
+# (MIDI de canal ou SysEx, touche, bouton, molette ; ni l'horloge F8 ni l'Active Sensing FE) l'ecran passe en
+# veille ; la premiere note sonne et reveille l'ecran sur la page principale
+wait 600
+shot boot_mid.png
+expect sleep 0
+wait 860
+shot boot_end.png
+wait 300
+expect sleep 0
+# une horloge F8 et un Active Sensing a 30 s ne repoussent pas la veille (elle arrive a 61,5 s)
+wait 28000
+midi F8
+midi FE
+wait 32000
+expect sleep 1
+# en veille, l'horloge seule ne reveille pas
+midi F8
+midi F8
+midi F8
+midi FE
+wait 200
+expect sleep 1
+wait 3000
+shot veille.png
+# la premiere note sonne et reveille l'ecran
+midi 90 3C 64
+wait 50
+expect voices 1
+expect sleep 0
+wait 400
+shot reveil.png
+midi 80 3C 00
+# une touche du clavier reveille aussi, et sonne
+wait 61000
+expect sleep 1
+key 7 down
+wait 50
+expect sleep 0
+expect voices >0
+key 7 up
+# une molette reveille (et agit : canal du clavier)
+wait 61000
+expect sleep 1
+turn ALGO 1
+wait 50
+expect sleep 0
+expect kbd_ch 2
+# un bouton reveille
+wait 61000
+expect sleep 1
+tap HOME
+wait 50
+expect sleep 0
+# un SysEx (GM System On, par l'USB) reveille
+wait 61000
+expect sleep 1
+sysex F0 7E 7F 09 01 F7
+wait 50
+expect sleep 0
+# une activite pendant le demarrage le termine tout de suite (page principale)
+reboot
+wait 300
+midi 90 40 64
+wait 100
+expect sleep 0
+shot boot_skip.png

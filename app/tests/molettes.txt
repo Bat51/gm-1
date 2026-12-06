@@ -1,0 +1,60 @@
+# Phase 3 : les molettes K1-K4 corrigent la piste selectionnee (par-dessus le fichier, le temps du morceau)
+wait 1500
+turn ALGO 2
+wait 50
+expect kbd_ch 3
+midi C2 49
+wait 50
+expect trim_vol2 100
+expect trimmed2 0
+# K1 : volume -30 % (6 crans de 5 %) sur la piste 3
+turn K1 -6
+wait 100
+expect trim_vol2 70
+expect trimmed2 1
+shot trim.png
+wait 2000
+# la piste 4 : K2 panoramique +10 ; la piste 3 garde son volume
+turn ALGO 1
+wait 50
+expect kbd_ch 4
+turn K2 10
+wait 100
+expect trim_pan3 10
+expect trim_vol3 100
+expect trim_vol2 70
+expect trimmed3 1
+shot trim_pan.png
+wait 2000
+shot marker.png
+# K3 et K4 : reverb et brillance (effectif = fichier + decalage, borne)
+turn K3 5
+turn K4 -3
+wait 100
+expect trim_rev3 5
+expect trim_bri3 -3
+# beaucoup de crans en peu de temps : un seul envoi par image et par molette
+expect trim_calls >0
+turn K1 -20 1
+wait 100
+expect trim_vol3 0
+expect trim_calls <40
+# sur la page Reglages, K1-K4 ne font rien
+tap GLO
+wait 100
+turn K1 5
+turn K2 5
+wait 100
+expect trim_vol3 0
+expect trim_pan3 10
+tap GLO
+wait 100
+# GM System On : tout revient au neutre
+sysex F0 7E 7F 09 01 F7
+wait 100
+expect trim_vol2 100
+expect trim_vol3 100
+expect trim_pan3 0
+expect trimmed2 0
+expect trimmed3 0
+shot neutral.png

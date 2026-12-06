@@ -1,0 +1,13 @@
+# Le moteur GM branche : un Note On USB sonne, son Note Off le libere ; la ligne de mesures a l'ecran
+wait 1500
+expect synth_ok 1
+peakreset
+midi 90 3C 64
+wait 300
+expect voices >0
+expect poly 24
+expect peak_db_min -40
+shot note.png
+midi 80 3C 00
+wait 3000
+expect voices 0

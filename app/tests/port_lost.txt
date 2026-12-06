@@ -1,0 +1,25 @@
+# Un port disparait avec une note tenue : le moteur coupe tout (USB : cable debranche puis remis ; Bluetooth : lien perdu)
+wait 1500
+expect synth_ok 1
+expect panics 0
+midi 90 3C 64
+wait 300
+expect voices >0
+usb unplug
+wait 100
+expect panics 1
+wait 3000
+expect voices 0
+usb plug
+wait 100
+expect panics 2
+ble connect
+wait 100
+midi BLE 90 40 64
+wait 300
+expect voices >0
+ble disconnect
+wait 100
+expect panics 3
+wait 3000
+expect voices 0

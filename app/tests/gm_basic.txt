@@ -1,0 +1,17 @@
+# La couche GM branchee : changement de programme, GM System On (SysEx USB), Master Volume
+wait 1500
+expect synth_ok 1
+midi C3 28
+wait 100
+expect program3 40
+sysex F0 7E 7F 09 01 F7
+wait 100
+expect resets 1
+expect program3 0
+sysex F0 7F 7F 04 01 00 40 F7
+wait 100
+expect master 2048
+sysex F0 7E 7F 09 01 F7
+wait 100
+expect resets 2
+expect master 4096

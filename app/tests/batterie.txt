@@ -1,0 +1,65 @@
+# Indicateur de batterie (0.4) : le simulateur rend 3 ; "expect bat_setN" impose un autre niveau (hote seulement).
+# battery_icon : 1 contour, 2/4/8 segments, 16 fiche. A 0 barre l'icone clignote (1 s allumee, 1 s eteinte) sans
+# reveiller l'ecran ni retarder la veille ; l'USB (4) arrete le clignotement et montre la fiche.
+wait 1800
+expect battery_icon 15
+shot bat3.png
+# 1 puis 0 en cours d'ecoute : un segment, puis le clignotement
+expect bat_set1 1
+wait 200
+expect battery_icon 3
+expect bat_set0 0
+wait 300
+# l'horloge de l'icone : phase de la seconde (le temps du simulateur avance par wait)
+wait 1000
+wait 1000
+expect sleep 0
+# deux captures de deux phases : allumee (la phase est celle de l'horloge, deterministe) puis eteinte ; 500 ms de
+# remanence avant chaque capture
+wait 1000
+wait 1300
+shot bat0_a.png
+expect battery_icon 1
+wait 1000
+shot bat0_b.png
+expect battery_icon 0
+# la fiche USB pendant le clignotement : arrete, fiche
+expect bat_set4 4
+wait 100
+expect battery_icon 31
+wait 1000
+expect battery_icon 31
+wait 500
+shot usb.png
+# pas encore lu : le contour seul
+expect bat_set-1 -1
+wait 600
+expect battery_icon 1
+shot bat_unread.png
+# clignotement et veille : l'icone ne reveille pas et n'empeche pas la veille (60 s)
+expect bat_set0 0
+wait 62000
+expect sleep 1
+wait 1000
+expect sleep 1
+# au reveil, l'icone est a jour
+expect bat_set2 2
+midi 90 3C 64
+wait 400
+expect sleep 0
+expect battery_icon 7
+shot reveil.png
+midi 80 3C 00
+# la ligne BATTERY des Reglages : 2/3, USB, --, 3/3
+tap GLO
+wait 300
+shot setup_battery.png
+expect bat_set4 4
+wait 300
+shot setup_usb.png
+expect bat_set-1 -1
+wait 300
+shot setup_unread.png
+expect bat_set3 3
+wait 300
+expect battery_icon 15
