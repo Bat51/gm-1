@@ -1,7 +1,6 @@
 {
   "what": "Turns the FM-1 into a General MIDI sound module: MIDI over USB, Bluetooth LE or TRS plays the 128 GM instruments and the drum kit on 16 channels, with 24 voices and a dot-matrix LCD showing every track.",
   "author": "Laurent Massy",
-  "displayname": "GM-1",
   "kinds": [
     "synth"
   ],
