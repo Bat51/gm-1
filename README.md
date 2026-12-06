@@ -1,10 +1,12 @@
+<img src="docs/img/icone.png" width="128" alt="GM-1">
+
 # GM-1
 
 A General MIDI firmware for the M-VAVE FM-1, built on [fm1-base](https://github.com/charlesvestal/fm1-base). The FM-1
 becomes a GM sound module: MIDI received over USB, Bluetooth LE or the TRS jack plays the 128 GM instruments and the
 drum kit on 16 channels (Sonivox EAS engine, 24 voices).
 
-![GM-1 screen](docs/img/ecran.png)
+![GM-1 screen: the 16 GM tracks on the dot-matrix LCD, green tint](docs/img/ecran.png)
 
 Hybrid bank: 23 of Sonivox's 128 instruments, which crackled or were missing, are replaced by samples from GeneralUser
 GS and FluidR3_GM; the others and the drum kit are Sonivox's (details in `THIRD-PARTY-NOTICES.md`). The Settings
