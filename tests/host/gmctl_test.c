@@ -371,8 +371,69 @@ static void test_pan_rev_bri_bounds(void)
     CHECK(gmctl_trimmed(16) == 0 && gmctl_effective(16, TRIM_VOL) == 0, "invalide");
 }
 
+/* ---- programme choisi a la main (PRESET) : un Program Change comme ceux du fichier ---- */
+static void pc(uint32_t ch, uint32_t p) { gmctl_packet(pk(0xC, 0xC0 | ch, p, 0), PORT_USB); }
+
+static void test_program_step_sends_program_change(void)
+{
+    fresh();
+    CHECK(gmctl_program(0) == 0, "piano au depart : %d", gmctl_program(0));
+    CHECK(gmctl_program_step(0, 1) == 1, "un cran : programme 1");
+    CHECK(has(0xC0, 1, 0), "Program Change 1 envoye au moteur sur le canal 1");
+    CHECK(gmctl_program_step(0, 3) == 4, "trois crans de plus : 4");
+    CHECK(gmctl_program(0) == 4, "programme retenu : %d", gmctl_program(0));
+    CHECK(gmctl_program(1) == 0, "les autres canaux ne bougent pas");
+}
+
+static void test_program_step_wraps(void)
+{
+    fresh();
+    CHECK(gmctl_program_step(2, -1) == 127, "sous 0 : 127");
+    CHECK(has(0xC2, 127, 0), "Program Change 127 sur le canal 3");
+    CHECK(gmctl_program_step(2, 1) == 0, "au-dessus de 127 : 0");
+    CHECK(gmctl_program_step(2, 300) == 300 % 128, "beaucoup de crans : modulo 128");
+    CHECK(gmctl_program_step(2, -300) == 0, "et retour");
+}
+
+static void test_program_step_follows_file(void)
+{
+    fresh();
+    pc(4, 40);                                   /* le fichier choisit le violon */
+    CHECK(gmctl_program(4) == 40, "le programme du fichier est suivi : %d", gmctl_program(4));
+    CHECK(gmctl_program_step(4, 1) == 41, "PRESET part du programme du fichier");
+    pc(4, 0);                                    /* un Program Change du fichier reprend la main (comportement GM) */
+    CHECK(gmctl_program(4) == 0, "le fichier ecrase le choix fait a la main");
+}
+
+static void test_program_step_ignores_drums(void)
+{
+    fresh();
+    nlg = 0;
+    CHECK(gmctl_program_step(9, 1) == 0, "canal 10 : la batterie, sans changement");
+    CHECK(nlg == 0, "rien envoye au moteur sur le canal 10 (%d messages)", nlg);
+    CHECK(gmctl_program_step(16, 1) == 0, "canal invalide : rien");
+    CHECK(nlg == 0, "rien envoye pour un canal invalide");
+}
+
+static void test_program_back_to_piano_on_reset(void)
+{
+    static const uint8_t gm_on[] = { 0xF0, 0x7E, 0x7F, 0x09, 0x01, 0xF7 };
+    fresh();
+    gmctl_program_step(0, 10);
+    gmctl_gm_reset();                            /* EDIT tenu : GM reset */
+    CHECK(gmctl_program(0) == 0, "GM reset : piano (%d)", gmctl_program(0));
+    gmctl_program_step(5, 7);
+    sysex(gm_on, sizeof gm_on, PORT_USB);        /* GM System On du fichier */
+    CHECK(gmctl_program(5) == 0, "GM System On : piano (%d)", gmctl_program(5));
+}
+
 int main(void)
 {
+    test_program_step_sends_program_change();
+    test_program_step_wraps();
+    test_program_step_follows_file();
+    test_program_step_ignores_drums();
+    test_program_back_to_piano_on_reset();
     test_defaults_when_file_sent_nothing();
     test_trim_sends_corrected_cc();
     test_file_cc_after_trim_keeps_trim();

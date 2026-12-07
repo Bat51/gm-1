@@ -1,0 +1,66 @@
+# PRESET sur la page principale : le programme GM de la piste du clavier (issue #1), comme un Program Change recu :
+# le fichier reprend la main avec le sien, GM reset (EDIT tenu) remet le piano ; canal 10 : la batterie, sans changement
+wait 1500
+expect kbd_ch 1
+expect program0 0
+# trois crans : Electric Grand (programme 3 en numerotation 0..127)
+turn PRESET 3
+wait 100
+expect program0 3
+# en arriere sous le piano : la boucle passe a 127 (Gunshot)
+turn PRESET -4
+wait 100
+expect program0 127
+# le fichier envoie le violon : il reprend la main, PRESET repart de lui
+midi C0 28
+wait 50
+expect program0 40
+turn PRESET 1
+wait 100
+expect program0 41
+# une autre piste : ALGORITHM puis PRESET, la piste 1 ne bouge pas
+turn ALGO 1
+wait 50
+expect kbd_ch 2
+turn PRESET 2
+wait 100
+expect program1 2
+expect program0 41
+# canal 10 : la batterie, PRESET sans effet
+turn ALGO 8
+wait 50
+expect kbd_ch 10
+turn PRESET 5
+wait 100
+expect program9 0
+# la page Reglages garde PRESET pour ses valeurs : pas de changement de programme
+turn ALGO -9
+wait 50
+expect kbd_ch 1
+tap GLO
+wait 300
+turn SELECT 1
+wait 50
+turn PRESET 1
+wait 300
+expect program0 41
+expect tint 1
+tap GLO
+wait 300
+# GM reset (EDIT tenu une seconde) : piano partout
+press EDIT
+wait 1100
+release EDIT
+wait 100
+expect program0 0
+expect program1 0
+# a l'ecran : le grand titre et le message nomment le son choisi
+turn PRESET 40
+wait 200
+shot preset.png
+expect program0 40
+# rien n'est conserve a l'extinction : apres un redemarrage, le piano
+wait 3000
+power
+wait 1500
+expect program0 0

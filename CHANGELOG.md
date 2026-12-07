@@ -1,5 +1,17 @@
 # Journal des versions
 
+## 0.6 (2026-12-07)
+
+Choix du son de chaque piste depuis l'appareil (demande #1 sur GitHub).
+
+- Page principale : la molette PRESET fait défiler les 128 programmes GM de la piste du clavier (choisie par
+  ALGORITHM), en boucle ; l'écran affiche « PROGRAM 41 VIOLIN » et le grand titre suit. La page Réglages garde PRESET
+  pour ses valeurs.
+- Comportement General MIDI : un choix fait à la main agit comme un Program Change reçu sur le canal. Un Program Change
+  du fichier reprend la main, GM System On et GM reset (EDIT tenu) remettent le piano ; rien n'est conservé à
+  l'extinction. Canal 10 : la batterie, PRESET sans effet (message « DRUMS »).
+- Tests : `gmctl_test` (5 essais du pas de programme), scénario `app/tests/preset.txt` dans le simulateur.
+
 ## 0.5.1 (2026-11-25)
 
 Correctif du filtre résonant : salves de bruit dans l'aigu.

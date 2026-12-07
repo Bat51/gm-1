@@ -37,7 +37,9 @@ stock package.
 
 ## Controls
 
-ALGORITHM: keyboard channel (the selected track). K1 / K2 / K3 / K4: volume, pan, reverb and brightness of that
+ALGORITHM: keyboard channel (the selected track). PRESET: that track's GM program (1 to 128, shown on screen); it acts like a Program Change received
+on that channel, so a file's own Program Change takes over, GM reset brings back the piano, and nothing is kept at
+power off (channel 10 is the drum kit). K1 / K2 / K3 / K4: volume, pan, reverb and brightness of that
 track, over the file, until the next GM System On or GM reset (main page). OCT- / OCT+: octave. REC: panic. EDIT held
 1 s: GM reset. GLO: Settings page (SELECT picks the Bluetooth or Tint line, PRESET changes it; version, bank, voices,
 CPU, memory, OV, DROP). MASTER: volume. SAVE: save now (otherwise automatic when silent). GM System On and Master

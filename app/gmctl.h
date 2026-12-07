@@ -33,3 +33,11 @@ void gmctl_trim_step(uint8_t ch, enum gmctl_trim t, int32_t detents);
 int32_t gmctl_trim_get(uint8_t ch, enum gmctl_trim t);     /* volume en pour cent (100 = neutre), les autres en decalage (0 = neutre) */
 int gmctl_trimmed(uint8_t ch);                             /* 1 si au moins une correction du canal n'est pas neutre */
 uint8_t gmctl_effective(uint8_t ch, enum gmctl_trim t);    /* la valeur 0..127 envoyee au moteur (0 pour un canal invalide) */
+
+/* Programme choisi a la main (molette PRESET de la page principale) : la couche retient le dernier Program Change de
+ * chaque canal (celui du fichier ou de PRESET ; piano 0 apres GM System On et gmctl_gm_reset). gmctl_program_step avance
+ * de detents crans en bouclant sur 0..127 et envoie au moteur un Program Change, comme ceux du fichier : un Program
+ * Change recu ensuite reprend la main (comportement General MIDI). Canal 10 (la batterie, ch 9) et canal invalide : sans
+ * effet. Renvoie le programme du canal. Rien n'est conserve a l'extinction. */
+uint8_t gmctl_program_step(uint8_t ch, int32_t detents);
+uint8_t gmctl_program(uint8_t ch);                         /* le programme 0..127 du canal (0 pour un canal invalide) */

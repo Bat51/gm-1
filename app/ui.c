@@ -43,6 +43,7 @@ static struct {
     uint32_t boot_t;                     /* le debut du demarrage (app_ui_init) */
     uint32_t trim_until;                 /* la ligne "NOM  VOL 70%" est a l'ecran jusque-la (0 : non) */
     int32_t trim_acc[TRIM_N];            /* les crans lus depuis le dernier envoi, par molette */
+    int32_t prog_acc;                    /* PRESET, page principale : les crans du programme pas encore envoyes */
     uint8_t trim_ch, trim_k;             /* son canal et son reglage (enum gmctl_trim) */
     uint32_t keys_raw;                   /* les touches tenues a la derniere lecture, muettes comprises (activite) */
 } ui = {.port = 0xFFu};
@@ -225,6 +226,8 @@ static void ble_toggle(void)
 }
 
 static void trim_flush(uint32_t now);
+static void prog_flush(void);
+static char *put_upper(char *d, const char *s, uint32_t max);
 
 /* ------------------------------------------------------------------ entrees --- */
 static void input(void)
@@ -262,6 +265,7 @@ static void input(void)
             gmctl_gm_reset();
             for (k = 0; k < TRIM_N; k++)     /* les crans en attente ne s'appliquent pas apres le reset */
                 ui.trim_acc[k] = 0;
+            ui.prog_acc = 0;
             ui_resets++;
             app_say("GM", "reset");
         }
@@ -276,6 +280,7 @@ static void input(void)
         wake();
         int32_t c = clamp((int32_t)set.kbd_ch + e, 0, 15);
         trim_flush(now);                     /* les crans en attente restent sur la piste qu'on quitte */
+        prog_flush();
         if (c != (int32_t)set.kbd_ch) {
             keys_release();
             keyled_clear();                  /* les touches du canal quitte s'eteignent */
@@ -301,7 +306,8 @@ static void input(void)
             ble_toggle();                    /* un cran : Bluetooth */
         else if (ui.line == 1)
             tint_step(e);
-    }
+    } else if (e)                            /* page principale : le programme de la piste du clavier (prog_flush) */
+        ui.prog_acc += e;
     if (set_dirty && ui.save_at && now >= ui.save_at && quiet_for_save(now))
         save_now();
     if (btn != ui.btn) {
@@ -332,6 +338,30 @@ static void trim_flush(uint32_t now)
         ui.trim_until = now + TRIM_MS;
         ui.redraw = 1;
     }
+}
+
+/* PRESET sur la page principale : le programme GM de la piste du clavier, un Program Change comme ceux du fichier (un
+ * Program Change recu ensuite reprend la main, GM reset et GM System On remettent le piano ; rien n'est conserve a
+ * l'extinction). Les crans d'une image partent ensemble ; le grand titre suit le moteur, le message nomme le son.
+ * Canal 10 : la batterie, sans changement. */
+static void prog_flush(void)
+{
+    int32_t n = ui.prog_acc;
+    uint8_t p;
+    char t[24], *d;
+    ui.prog_acc = 0;
+    if (!n)
+        return;
+    if (set.kbd_ch == 9u) {
+        app_say("DRUMS", "CH 10");
+        return;
+    }
+    p = gmctl_program_step(set.kbd_ch, n);
+    d = put_u(t, (uint32_t)p + 1u);          /* numerotation GM : 1..128 */
+    *d++ = ' ';
+    put_upper(d, GM_PROGRAM[p], 16);
+    app_say("PROGRAM", t);
+    ui.redraw = 1;
 }
 
 /* ------------------------------------------------------- mesure (phase 2) --- */
@@ -894,6 +924,7 @@ void app_frame(void)
     input();
     now = plat_ms();                         /* apres input : wake() y pose wake_t, jamais apres now */
     trim_flush(now);
+    prog_flush();
     speak();
 #ifdef GM1_LCD_BENCH
     bn_tick(now);

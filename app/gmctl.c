@@ -24,6 +24,8 @@ static const int16_t trim_hi[TRIM_N] = { 200, 63, 127, 63 };
 static const int16_t trim_neutral[TRIM_N] = { 100, 0, 0, 0 };
 static uint8_t file_val[NCH][TRIM_N];      /* la derniere valeur envoyee par le fichier (defauts GM sinon) */
 static int16_t trim_val[NCH][TRIM_N];      /* volume en %, autres en decalage */
+static uint8_t prog[NCH];                  /* le dernier Program Change du canal (fichier ou PRESET) */
+#define DRUM_CH 9u
 
 static void trims_neutral(void)
 {
@@ -92,7 +94,10 @@ void gmctl_trim_step(uint8_t ch, enum gmctl_trim t, int32_t detents)
  * sont deja les valeurs neutres corrigees (CC7 100, CC10 64, CC91 40, CC74 64), rien a renvoyer */
 void gmctl_gm_reset(void)
 {
+    unsigned c;
     trims_neutral();
+    for (c = 0; c < NCH; c++)
+        prog[c] = 0;
     if (snk.reset)
         snk.reset();
     master_q12 = 4096u;
@@ -156,6 +161,8 @@ void gmctl_packet(uint32_t pkt, int port)
             return;
         d1 &= 0x7Fu;
         d2 &= 0x7Fu;
+        if ((st & 0xF0u) == 0xC0u)
+            prog[st & 0x0Fu] = (uint8_t)d1;
         if ((st & 0xF0u) == 0xB0u) {
             unsigned c = st & 0x0Fu, t;
             if (d1 == 121u) {                                 /* Reset All Controllers : fichier aux defauts, corrections gardees */
@@ -194,3 +201,18 @@ void gmctl_port_lost(int port)
 
 uint32_t gmctl_master_q12(void) { return master_q12; }
 uint32_t gmctl_resets(void) { return resets; }
+
+uint8_t gmctl_program(uint8_t ch) { return ch < NCH ? prog[ch] : 0; }
+
+uint8_t gmctl_program_step(uint8_t ch, int32_t detents)
+{
+    int32_t p;
+    if (ch >= NCH)
+        return 0;
+    if (ch == DRUM_CH || !detents)
+        return prog[ch];
+    p = ((int32_t)prog[ch] + detents % 128 + 128) % 128;
+    prog[ch] = (uint8_t)p;
+    out(0xC0u | ch, (uint32_t)p, 0);
+    return prog[ch];
+}
