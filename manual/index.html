@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GM-1: GM-1 manual</title>
+<meta name="description" content="GM-1 manual for GM-1, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<main id="content" tabindex="-1">
+<a class="home" href="../">GM-1</a>
+<h1>GM-1 manual</h1>
+<p>GM-1 turns the M-VAVE FM-1 into a General MIDI sound module. Send it MIDI over USB, Bluetooth LE or the TRS jack, from a computer, a phone, a sequencer or a MIDI file player, and it plays the 128 GM instruments and the drum kit on 16 channels, with 24 voices. You can also play it from its own keys, pick each track's sound, and adjust each track over the file with the four knobs.</p>
+<div class="figs"><figure class="shot"><img src="img/ecran.png" alt="The main page: GM-1 in the header, 01 ACOUSTIC GRAND in large type, the 16 tracks in two columns with their activity bars, the oscilloscope at the bottom" loading="lazy"><figcaption>GM-1 while a file plays</figcaption></figure></div>
+<hr>
+<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2>
+<ol><li><a href="#s1">Install</a></li><li><a href="#s2">The screen</a></li><li><a href="#s3">Controls</a></li><li><a href="#s4">Playing from the FM-1</a></li><li><a href="#s5">Choosing a track's sound</a></li><li><a href="#s6">Adjusting a track</a></li><li><a href="#s7">The Settings page</a></li><li><a href="#s8">Saving</a></li><li><a href="#s9">MIDI</a></li><li><a href="#s10">The sounds</a></li><li><a href="#s11">The screen reader</a></li><li><a href="#s12">Troubleshooting</a></li></ol>
+</nav>
+<hr>
+<h2 id="s1"><span class="num">1</span>Install</h2>
+<p>To try it first, open the <a href="../emu/">emulator</a>. It runs the same code in your browser, with sound. Click <strong>MIDI ports</strong> in its bar to play it from a MIDI keyboard or a sequencer (Chrome or Edge, Web MIDI).</p>
+<p>On an FM-1, pick one of these:</p>
+<ul><li><strong>The firmware hub</strong> (The Firmware Hub, or a local hub): one click writes the firmware and the sounds, then restarts the FM-1.</li><li><strong>The web installer</strong>: <a href="../install/">Install</a>, from Chrome or Edge, with the FM-1 connected by USB.</li><li><strong>M-Flasher</strong>: <code>m-flasher download-mode</code>, then <code>m-flasher firmware gm1-X.Y.fwsc --yes --restart --backup-dir BACKUP_DIR</code>. M-Flasher writes the firmware only. Once GM-1 has started, write the sounds over USB-MIDI with <code>python3 base/tools/fm1_resources.py gm1-X.Y-res.bin</code> (from the source, with mido and python-rtmidi), then restart the FM-1. The Settings page shows <code>BANK +23</code> once the sounds are in place.</li></ul>
+<p>The files are on the <a href="https://github.com/Bat51/gm-1/releases/latest">releases page</a>. An update that keeps the same sounds keeps them: you don't need to write them again.</p>
+<p>Keep the backup of your stock firmware. To go back, restore it with M-Flasher, or install M-VAVE's stock package.</p>
+<div class="figs"><figure class="shot"><img src="img/manuel-demarrage.png" alt="The boot screen: GM-1 drawn in large dots, GENERAL MIDI underneath" loading="lazy"><figcaption>GM-1 starting</figcaption></figure></div>
+<h2 id="s2"><span class="num">2</span>The screen</h2>
+<p>The screen looks like a dot-matrix LCD. From top to bottom:</p>
+<ul><li><strong>The header</strong>: <code>GM-1</code>, the voices playing out of 24, the port MIDI last came from (<code>USB</code>, <code>BLE</code> or <code>TRS</code>), and the battery (3 segments; a plug when USB powers the FM-1; it blinks when the battery is empty).</li><li><strong>The selected track</strong> in large type: its number and its sound (<code>01 ACOUSTIC GRAND</code>). When you turn a knob, this line shows the change for 1.5 s instead (<code>FNGBASS  VOL 70%</code>).</li><li><strong>The 16 tracks</strong> in two columns: number, sound, and an activity bar with its peak. Channel 10 is <code>DRUMS</code>. A track you adjusted with the knobs carries a mark beside its number.</li><li><strong>The oscilloscope</strong>: the sound coming out.</li></ul>
+<p>Messages (<code>PROGRAM 36 FRETLESS BASS</code>, <code>OCTAVE +1</code>, <code>SAVED</code>...) take the header's place for a moment.</p>
+<p>The screen has four tints: grey (the default), green, amber and blue, set on the Settings page. After 60 seconds without activity a screen saver takes over; it only changes the display: the first note plays and wakes it.</p>
+<h2 id="s3"><span class="num">3</span>Controls</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: Controls (Control, On the main page)"><table><thead><tr><th>Control</th><th>On the main page</th></tr></thead><tbody><tr><td>ALGORITHM</td><td>The keyboard track: the channel the FM-1's keys play, the knobs adjust and PRESET changes (1 to 16)</td></tr><tr><td>PRESET</td><td>The sound of the keyboard track: steps through the 128 GM programs</td></tr><tr><td>K1 / K2 / K3 / K4</td><td>Volume, pan, reverb and brightness of the keyboard track, over the file</td></tr><tr><td>OCT- / OCT+</td><td>The keyboard's octave, from -3 to +3</td></tr><tr><td>MASTER</td><td>The output volume</td></tr><tr><td>REC</td><td>Panic: every note stops</td></tr><tr><td>EDIT, held 1 s</td><td>GM reset: every track back to the GM defaults (piano, corrections cleared)</td></tr><tr><td>GLO</td><td>The Settings page, and back</td></tr><tr><td>SAVE</td><td>Saves the settings now (lit while there is something to save)</td></tr></tbody></table></div>
+<p>On the Settings page, SELECT picks a line and PRESET changes its value.</p>
+<h2 id="s4"><span class="num">4</span>Playing from the FM-1</h2>
+<p>The keys play the keyboard track, chosen with ALGORITHM, at a fixed velocity of 100. OCT- and OCT+ move them by octaves (-3 to +3). The keys light up for the notes the keyboard track is playing, from the keys or from a file, so you can follow a part as it plays; notes outside the keyboard are folded into the middle octave, drums included.</p>
+<p>The keys play GM-1's own sound: they send no MIDI out.</p>
+<h2 id="s5"><span class="num">5</span>Choosing a track's sound</h2>
+<div class="figs"><figure class="shot"><img src="img/manuel-preset.png" alt="PRESET on track 2: PROGRAM 36 FRETLESS BASS in the header, 02 FRETLESS BASS in large type" loading="lazy"><figcaption>A sound chosen with PRESET</figcaption></figure></div>
+<p>Pick the track with ALGORITHM, then turn PRESET: it steps through the 128 GM programs, in a loop, and the screen shows the number and the name (<code>PROGRAM 36 FRETLESS BASS</code>).</p>
+<p>A sound chosen this way works like a Program Change received on that channel, as General MIDI expects:</p>
+<ul><li>a file or a sequencer that sends its own Program Change takes over;</li><li>GM reset (EDIT held 1 s) and a GM System On bring back the piano on every track;</li><li>nothing is kept when you switch the FM-1 off.</li></ul>
+<p>Channel 10 is the drum kit: PRESET does nothing there.</p>
+<h2 id="s6"><span class="num">6</span>Adjusting a track</h2>
+<div class="figs"><figure class="shot"><img src="img/manuel-molette.png" alt="K1 on track 2: FNGBASS  VOL 70% in place of the track&#x27;s name" loading="lazy"><figcaption>A track's volume turned down</figcaption></figure></div>
+<p>The four knobs adjust the keyboard track over what the file sends, while it plays:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Adjusting a track (Knob, Setting, Range)"><table><thead><tr><th>Knob</th><th>Setting</th><th>Range</th></tr></thead><tbody><tr><td>K1</td><td>Volume</td><td>0 to 200 % of the file's volume, in steps of 5 %</td></tr><tr><td>K2</td><td>Pan</td><td>from L64 to R63 (C: centre)</td></tr><tr><td>K3</td><td>Reverb</td><td>added to the file's reverb, -127 to +127</td></tr><tr><td>K4</td><td>Brightness</td><td>added to the file's brightness, -64 to +63</td></tr></tbody></table></div>
+<p>When the file changes that setting, your correction stays on top of the new value. The corrections last until the next GM System On or GM reset (EDIT held 1 s); a track with a correction carries a mark beside its number. They are not saved.</p>
+<h2 id="s7"><span class="num">7</span>The Settings page</h2>
+<div class="figs"><figure class="shot"><img src="img/manuel-reglages.png" alt="The Settings page: BLUETOOTH ON, TINT GREEN, KBD CH 1, BATTERY 3/3, VERSION, VOICES, CPU, LOAD, MEMORY" loading="lazy"><figcaption>The Settings page (here a test build, hence DEV; the FM-1 shows its version)</figcaption></figure></div>
+<p>Press GLO to open it, and GLO again to go back. SELECT picks one of the first two lines, PRESET changes it:</p>
+<ul><li><strong>BLUETOOTH</strong>: on or off.</li><li><strong>TINT</strong>: grey, green, amber or blue.</li></ul>
+<p>The other lines are information: <code>KBD CH</code> (the keyboard track), <code>BATTERY</code> (0/3 to 3/3, <code>USB</code>, or <code>--</code> before the first reading), <code>VERSION</code> (the version, and <code>BANK +23</code> or <code>BANK SONIVOX</code>: see The sounds), <code>VOICES</code> (playing now, out of the current polyphony, and <code>MIN</code>, the lowest polyphony since the start: GM-1 plays fewer voices when the FM-1 runs short of time), <code>CPU</code>, <code>LOAD</code> (<code>OV</code>: renders that ran late, <code>DROP</code>: messages lost; both 0 when all is well) and <code>MEMORY</code> (the synthesizer's memory).</p>
+<h2 id="s8"><span class="num">8</span>Saving</h2>
+<p>GM-1 saves its settings by itself: the keyboard track, Bluetooth on or off, and the tint. Writing to the FM-1's memory stops the sound for an instant, so GM-1 waits for 2 seconds of silence (no note, no MIDI) before it saves. SAVE saves at once; it is lit while a change waits to be saved.</p>
+<p>The sounds chosen with PRESET, the knob corrections and the octave are not saved: the FM-1 starts with the GM defaults.</p>
+<h2 id="s9"><span class="num">9</span>MIDI</h2>
+<p>GM-1 receives MIDI on three ports at once:</p>
+<ul><li><strong>USB</strong>: the FM-1 shows up as "GM-1 FM1".</li><li><strong>Bluetooth LE MIDI</strong>: it shows up as "GM-1 XXXX".</li><li><strong>The TRS jack</strong> (MIDI in).</li></ul>
+<p>It is a General MIDI module: 16 channels, the drum kit on channel 10, the 128 GM programs chosen by Program Change, and the usual controllers (modulation, volume, pan, expression, sustain, reverb, chorus, pitch bend; bank select is ignored). Over USB and Bluetooth it also understands the GM System On and Master Volume SysEx messages; the TRS jack passes no SysEx. GM System On resets every track and clears the knob corrections, as EDIT held does.</p>
+<p>GM-1 sends no MIDI.</p>
+<h2 id="s10"><span class="num">10</span>The sounds</h2>
+<p>The sounds are those of the Sonivox EAS General MIDI synthesizer, except 23 instruments, which crackled or were missing, replaced by samples from GeneralUser GS (S. Christian Collins) and FluidR3_GM (Frank Wen). The drum kit and the 105 other instruments are Sonivox's.</p>
+<p>The replacement samples live in the firmware and in the FM-1's sound region. The Settings page tells which bank plays: <code>BANK +23</code> with the replacement instruments, <code>BANK SONIVOX</code> when the sound region is missing or comes from another build. GM-1 then plays the original Sonivox sounds; write the sounds and restart the FM-1 (see Install).</p>
+<p>The licences of every sound are in the <a href="https://github.com/Bat51/gm-1">source</a>: <code>THIRD-PARTY-NOTICES.md</code> and <code>LICENSES/</code>.</p>
+<h2 id="s11"><span class="num">11</span>The screen reader</h2>
+<p>GM-1 sends its messages to a screen reader: the keyboard track, the sound chosen with PRESET, the octave, the tint, Bluetooth on or off, panic, GM reset and <code>SAVED</code>. Use fm1-reader on a computer, or the <strong>Screen Reader</strong> panel of the <a href="../emu/">emulator</a>.</p>
+<h2 id="s12"><span class="num">12</span>Troubleshooting</h2>
+<ul><li><strong><code>BANK SONIVOX</code> on the Settings page</strong>: the sound region is missing. Write it and restart the FM-1 (see Install).</li><li><strong>No sound</strong>: turn MASTER up; check that the file's volume and the track's (K1) are not at zero; GM reset (EDIT held 1 s) puts every track back to its defaults.</li><li><strong>A note keeps playing</strong>: REC stops every note.</li><li><strong>Clicks or missing notes in a dense file</strong>: look at <code>LOAD</code> on the Settings page. <code>OV</code> or <code>DROP</code> above 0 means more than the FM-1 can play at once; 24 voices is the limit.</li><li><strong>Nothing happens over Bluetooth</strong>: check <code>BLUETOOTH ON</code> on the Settings page, and look for "GM-1 XXXX" in your device's MIDI settings, not in its Bluetooth settings.</li></ul>
+<p>GM-1 is an independent project, under GPL-3.0, built on fm1-base and felucca-bsp. M-VAVE and FM-1 are trademarks of their owners; GM-1 is not affiliated with M-VAVE.</p>
+</main>
+</div>
+</body>
+</html>
