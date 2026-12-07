@@ -340,13 +340,21 @@ def pick_zones(sf, zones):
 
 
 def stereo_partner(sf, zones, i):
-    """la zone partenaire d'une paire stereo (meme plages, echantillon lie), ou None"""
+    """la zone partenaire d'une paire stereo (memes plages, echantillon lie), ou None. Lien absent ou faux (FluidR3_GM :
+    Drawbar Organ, Synth Brass 2, Atmosphere ont des liens a 0) : la zone de memes plages dont l'echantillon est du type
+    complementaire (gauche 4 / droite 2) ; sans cela, la moitie gauche seule restait, son pan colle a gauche"""
     z = zones[i]
     s = sf.shdr[z[G_SAMPLE]]
-    if s[9] & 0x0F not in (2, 4):
+    t = s[9] & 0x0F
+    if t not in (2, 4):
         return None
-    for j, y in enumerate(zones):
-        if j != i and y[G_SAMPLE] == s[8] and y[G_KEYRANGE] == z[G_KEYRANGE] and y[G_VELRANGE] == z[G_VELRANGE]:
+    same = [j for j, y in enumerate(zones)
+            if j != i and y[G_KEYRANGE] == z[G_KEYRANGE] and y[G_VELRANGE] == z[G_VELRANGE]]
+    for j in same:
+        if zones[j][G_SAMPLE] == s[8]:
+            return j
+    for j in same:
+        if sf.shdr[zones[j][G_SAMPLE]][9] & 0x0F == (2 if t == 4 else 4):
             return j
     return None
 

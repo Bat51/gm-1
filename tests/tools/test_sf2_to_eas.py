@@ -320,5 +320,51 @@ class Region(unittest.TestCase):
         self.assertEqual(s2e.level_verdict(2.5, False), 'KO')
 
 
+class StereoPair(unittest.TestCase):
+    """stereo_partner : la paire stereo d'une zone (gauche + droite, memes plages de notes et de velocites), par le lien
+    de l'echantillon, ou par le type complementaire quand le lien manque (FluidR3_GM : Drawbar Organ, Synth Brass 2,
+    Atmosphere ont des liens a 0, d'ou un son colle a gauche, issue #1)"""
+
+    class FakeSF:
+        def __init__(self, samples):
+            # shdr : [8] = echantillon lie, [9] = type (1 mono, 2 droite, 4 gauche)
+            self.shdr = [(b'', 0, 0, 0, 0, 0, 0, 0, link, typ) for link, typ in samples]
+
+    @staticmethod
+    def zone(sample, keys=(0, 127), vels=(0, 127), pan=0):
+        return {s2e.G_SAMPLE: sample, s2e.G_KEYRANGE: keys, s2e.G_VELRANGE: vels, s2e.G_PAN: pan}
+
+    def test_linked_pair(self):
+        sf = self.FakeSF([(1, 4), (0, 2)])
+        zones = [self.zone(0, pan=-500), self.zone(1, pan=500)]
+        self.assertEqual(s2e.stereo_partner(sf, zones, 0), 1)
+        self.assertEqual(s2e.stereo_partner(sf, zones, 1), 0)
+
+    def test_broken_link_found_by_complementary_type(self):
+        sf = self.FakeSF([(0, 4), (0, 2)])          # liens a 0 : seul le type dit gauche / droite
+        zones = [self.zone(0, pan=-500), self.zone(1, pan=500)]
+        self.assertEqual(s2e.stereo_partner(sf, zones, 0), 1)
+        self.assertEqual(s2e.stereo_partner(sf, zones, 1), 0)
+
+    def test_broken_link_pairs_by_velocity_layer(self):
+        sf = self.FakeSF([(0, 4), (0, 2)])
+        zones = [self.zone(0, vels=(65, 127)), self.zone(1, vels=(65, 127)), self.zone(0, vels=(0, 64)), self.zone(1, vels=(0, 64))]
+        self.assertEqual(s2e.stereo_partner(sf, zones, 2), 3)
+
+    def test_mono_and_other_ranges_not_paired(self):
+        sf = self.FakeSF([(0, 1), (0, 4), (0, 2)])
+        zones = [self.zone(0), self.zone(1, keys=(0, 59)), self.zone(2, keys=(60, 127))]
+        self.assertIsNone(s2e.stereo_partner(sf, zones, 0))
+        self.assertIsNone(s2e.stereo_partner(sf, zones, 1))
+
+    def test_paired_zone_is_centred(self):
+        """la paire gauche / droite de FluidR3 (pans -500 / +500) : la region convertie est au centre"""
+        sf = self.FakeSF([(0, 4), (0, 2)])
+        zones = [self.zone(0, pan=-500), self.zone(1, pan=500)]
+        pj = s2e.stereo_partner(sf, zones, 0)
+        self.assertIsNotNone(pj)
+        self.assertEqual((zones[0][s2e.G_PAN] + zones[pj][s2e.G_PAN]) // 2, 0)
+
+
 if __name__ == '__main__':
     unittest.main()

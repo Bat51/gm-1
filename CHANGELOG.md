@@ -1,5 +1,21 @@
 # Journal des versions
 
+## 0.6.1 (2026-12-07)
+
+Correctif : trois instruments FluidR3 collés à gauche (signalé sur GitHub, issue #1).
+
+- 17 Drawbar Organ, 64 Synth Brass 2 et 100 Atmosphere sonnaient à gauche (K2 ne les ramenait qu'au centre) : ce
+  sont des paires stéréo dans FluidR3_GM, mais le lien entre leurs deux échantillons y est absent, et le convertisseur
+  ne gardait que la moitié gauche avec son panoramique. `tools/sf2_to_eas.py` reconnaît maintenant la paire par le type
+  complémentaire (gauche / droite) des échantillons ; les deux moitiés sont mélangées, au centre (écart gauche / droite
+  mesuré : +23,2 / +21,8 / +7,1 dB avant, moins de 1 dB après).
+- La banque d'appoint est reconstruite : les 20 autres instruments sont inchangés à l'oreille (niveau à 0,5 dB près,
+  spectre à 0,25 dB près ; la conversion n'est pas reproductible à l'octet près d'un environnement à l'autre).
+- La région de ressources change : une mise à jour par le hub ou par le paquet `.fwsc` l'écrit ; avec M-Flasher,
+  réécrire `gm1-0.6.1-res.bin` (sinon `BANK SONIVOX`).
+- Outils : `tools/banque_appoint.sh` affiche ses journaux avec `tail -n` (la syntaxe `tail -2` est refusée par les
+  coreutils récents).
+
 ## 0.6 (2026-12-07)
 
 Choix du son de chaque piste depuis l'appareil (demande #1 sur GitHub).

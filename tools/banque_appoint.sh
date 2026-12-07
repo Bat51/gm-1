@@ -39,8 +39,8 @@ for step in $STEPS; do
                 --out-res $B/fl.bin --report $B/fl.json > $B/fl.log 2>&1 &
             P2=$!
             r=0; wait $P1 || r=1; wait $P2 || r=1
-            [ $r -eq 0 ] || { tail -5 $B/gu.log $B/fl.log; exit 1; }
-            tail -2 $B/gu.log $B/fl.log ;;
+            [ $r -eq 0 ] || { tail -n 5 $B/gu.log $B/fl.log; exit 1; }
+            tail -n 2 $B/gu.log $B/fl.log ;;
         revue)
             tools/render_wav/build.sh > /dev/null
             python3 -B tools/bankmix/appoint.py revue $RW "$REVUE" $B/gu.bin $B/fl.bin $B/verdicts.json ;;

@@ -3,9 +3,9 @@
  "octets_region": 281772,
  "octets_echantillons_region": 256100,
  "section_app": "app/res/bankmix-app.bin",
- "octets_app": 179284,
- "octets_echantillons": 435384,
- "par_instrument": 18930,
+ "octets_app": 179244,
+ "octets_echantillons": 435344,
+ "par_instrument": 18928,
  "choix": {
   "3": {
    "source": "GU",
