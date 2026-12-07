@@ -12,6 +12,7 @@ This is version {{VERSION}}. You install it at your own risk; keep the backup of
 - [Try it in the browser](emu/). It runs the same code as the FM-1, with sound. Click "MIDI ports" in the bar to
   play it from a MIDI keyboard or a sequencer (Chrome or Edge, Web MIDI); the FM-1's keys play the selected channel.
 - [Install](install/) it from Chrome or Edge, with the FM-1 connected by USB.
+- The [Manual](manual/) explains the screen, the controls, choosing a track's sound, the knobs and MIDI.
 - [Download {{PKG}}](firmware/{{PKG}}), or get it from the [releases](https://github.com/Bat51/gm-1/releases/latest)
   with the sound region and the licences.
 - The [Source](https://github.com/Bat51/gm-1) is under GPL-3.0. It's built on fm1-base and felucca-bsp, which come

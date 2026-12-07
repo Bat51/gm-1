@@ -22,7 +22,13 @@ PY="${PYTHON:-python3}"
 ./build.sh --release "$V"
 ./build.sh --web --release "$V"
 rm -rf app/build/site
+# le manuel est a la racine (docs/MANUAL.md, ses images docs/img) ; make_site.py le cherche dans APP_DIR/docs : un
+# lien le temps de la construction
+[ -e app/docs ] && { echo "site_build.sh: app/docs existe deja"; exit 1; }
+ln -s ../docs app/docs
+trap 'rm -f app/docs' EXIT
 "$PY" base/tools/make_site.py app "app/build/gm1-$V.fwsc" "$V" app/build/site
+rm -f app/docs
 # le nom affiche dans les pages : make_site.py et build.py --web prennent celui des fichiers (GM1, fm1.toml name) ;
 # on affiche celui du firmware (GM-1). Garde : name: "GM1" de la page de sauvegarde (il nomme les fichiers .bak).
 # Le lien « accueil » de la page d'accueil remontait au-dessus du site (../) : il pointe sur elle-meme.

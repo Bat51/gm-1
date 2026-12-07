@@ -8,6 +8,7 @@
     "m-vave-fm-1"
   ],
   "play": "https://bat51.github.io/gm-1/emu/",
+  "cheat": "https://bat51.github.io/gm-1/manual/",
   "image": "docs/img/ecran.png",
   "color": "#9bbc0f",
   "sounds": "licensed: Sonivox EAS (Apache-2.0); GeneralUser GS v2.0.3 by S. Christian Collins (GeneralUser GS License v2.0); FluidR3_GM by Frank Wen (MIT)",

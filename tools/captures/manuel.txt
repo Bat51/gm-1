@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Les captures du manuel (docs/img/manuel-*.png), dans le simulateur :
+#   ./build.sh --host --release X.Y && app/build/host/gm1_host tools/captures/manuel.txt app/build/captures
+# Teinte verte comme les autres images ; un orchestre GM qui joue pour les barres d'activite.
+wait 1500
+tap GLO
+wait 300
+turn SELECT 1
+wait 50
+turn PRESET 1
+wait 300
+tap GLO
+wait 1300
+midi C0 00
+midi C1 21
+midi C2 30
+midi C3 38
+midi C4 42
+midi C5 49
+midi C6 18
+midi C7 10
+midi C8 51
+midi CA 34
+midi CB 0B
+midi CC 59
+midi CD 3C
+midi CE 2E
+midi CF 2A
+wait 1800
+# la page Reglages
+tap GLO
+wait 1600
+shot manuel-reglages.png
+tap GLO
+wait 1600
+# K1 sur la piste 2 (basse) : volume -30 %
+turn ALGO 1
+wait 5000
+midi 91 24 7F
+midi 99 24 7F
+midi 90 3C 60
+turn K1 -6
+wait 120
+shot manuel-molette.png
+midi 81 24 00
+midi 80 3C 00
+wait 1700
+# PRESET sur la piste 2 : le son choisi a la main
+turn PRESET 2
+wait 200
+shot manuel-preset.png
+# le demarrage : le logo se dessine, puis GENERAL MIDI
+reboot
+wait 1450
+shot manuel-demarrage.png

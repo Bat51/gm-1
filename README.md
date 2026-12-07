@@ -37,6 +37,9 @@ stock package.
 
 ## Controls
 
+The [manual](https://bat51.github.io/gm-1/manual/) has it all in detail: the screen, the controls, choosing a
+track's sound, the knobs, the Settings page, MIDI and the sounds.
+
 ALGORITHM: keyboard channel (the selected track). PRESET: that track's GM program (1 to 128, shown on screen); it acts like a Program Change received
 on that channel, so a file's own Program Change takes over, GM reset brings back the piano, and nothing is kept at
 power off (channel 10 is the drum kit). K1 / K2 / K3 / K4: volume, pan, reverb and brightness of that
